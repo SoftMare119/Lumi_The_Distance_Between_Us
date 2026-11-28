@@ -355,7 +355,19 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import sdk from '@66rpg/lumimaker-sdk';
+
+    async function openEnding(page) {
+      try {
+        const { ready } = await sdk.ready();
+        if (!ready) throw new Error('播放页尚未就绪');
+        await sdk.openPlayHtml(page);
+      } catch {
+        await customAlert('暂时无法打开结局，请重试。');
+      }
+    }
+
     const form = document.getElementById('policeForm');
     const locationInput = document.getElementById('location');
     const errorMessage = document.getElementById('locationError');
@@ -485,19 +497,19 @@
             
             if (normalizedClue === normalizedCorrectClue) {
               // 线索正确，跳转到Good End
-              window.location.href = 'good_end1.html';
+              await openEnding('web_mystery_game/good_end1.html');
             } else {
               // 线索不正确，跳转到True End
               await customAlert('警方已前往你提供的第一个地址。');
-              window.location.href = 'true_end.html';
+              await openEnding('web_mystery_game/true_end.html');
             }
           } else {
             // 用户取消输入或输入为空，跳转到True End
-            window.location.href = 'true_end.html';
+            await openEnding('web_mystery_game/true_end.html');
           }
         } else {
           // 玩家选择"否"，跳转到True End
-          window.location.href = 'true_end.html';
+          await openEnding('web_mystery_game/true_end.html');
         }
       } else {
         // 地址错误，显示错误提示

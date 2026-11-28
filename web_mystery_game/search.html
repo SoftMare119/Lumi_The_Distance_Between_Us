@@ -98,8 +98,6 @@
 		const input = document.getElementById('q');
 		const go = document.getElementById('go');
 		const results = document.getElementById('results');
-		const toggleHistory = document.getElementById('toggle-history');
-		const historyList = document.getElementById('history-list');
 
 	
 		function sanitize(t){return (t||'').trim();}
@@ -143,10 +141,6 @@
 
 		go.addEventListener('click', searchOnce);
 		input.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); searchOnce(); } });
-		toggleHistory.addEventListener('click', toggleHistoryList);
-
-		// show empty state on load
-		results.innerHTML = '<div class="noresult">输入关键词并搜索，或浏览页面以获取线索。</div>';
 	</script>
 </body>
 </html>

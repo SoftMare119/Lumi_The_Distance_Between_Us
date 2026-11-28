@@ -146,16 +146,16 @@
         <div class="message-form">
           <h3>留言订货</h3>
           <div class="form-group">
-            <label>您的名字</label>
-            <input type="text" id="msgName" placeholder="请输入您的名字">
+            <label for="msgName">您的名字（虚构）</label>
+            <input type="text" id="msgName" placeholder="请填写虚构姓名" autocomplete="off">
           </div>
           <div class="form-group">
-            <label>联系电话</label>
-            <input type="tel" id="msgPhone" placeholder="请输入联系电话">
+            <label for="msgPhone">联系电话（虚构）</label>
+            <input type="tel" id="msgPhone" placeholder="请填写虚构号码" autocomplete="off">
           </div>
           <div class="form-group">
-            <label>订货内容</label>
-            <textarea id="msgContent" placeholder="请详细描述您的订货需求..."></textarea>
+            <label for="msgContent">订货内容</label>
+            <textarea id="msgContent" placeholder="请填写虚构订货需求，勿填写真实个人信息" autocomplete="off"></textarea>
           </div>
           <button class="btn-submit" onclick="submitMessage()">提交订货留言</button>
         </div>
@@ -172,11 +172,6 @@
   </footer>
 
   <script>
-    // State
-    let currentUser = null;
-    let userRole = null;
-    let messages = JSON.parse(localStorage.getItem('orderMessages')) || [];
-
     // Load products
     function loadProducts(){
       fetch('store_products.json').then(r=>r.json()).then(data=>{
@@ -231,46 +226,15 @@
 
 
     function submitMessage(){
-      const name = document.getElementById('msgName').value;
-      const phone = document.getElementById('msgPhone').value;
-      const content = document.getElementById('msgContent').value;
-
-      if(!name || !phone || !content){
+      const fields = ['msgName', 'msgPhone', 'msgContent'].map(id => document.getElementById(id));
+      if (fields.some(field => !field.value)) {
         alert('请填写所有字段');
         return;
       }
 
-      const msg = {
-        id: Date.now(),
-        name,
-        phone,
-        content,
-        timestamp: new Date().toISOString(),
-        time: new Date().toLocaleString('zh-CN'),
-        user: currentUser || '匿名',
-        processed: false
-      };
-
-      messages.push(msg);
-      localStorage.setItem('orderMessages', JSON.stringify(messages));
-
-      document.getElementById('msgName').value = '';
-      document.getElementById('msgPhone').value = '';
-      document.getElementById('msgContent').value = '';
+      fields.forEach(field => { field.value = ''; });
 
       alert('订货留言已提交，感谢您的订单！');
-    }
-
-    function renderMessages(){
-      const list = document.getElementById('messagesList');
-      list.innerHTML = messages.map(m=>`
-        <div class="message-item">
-          <div class="message-meta">
-            <strong>${m.name}</strong> (${m.phone}) | ${m.time} | 提交者: ${m.user}
-          </div>
-          <div class="message-content">${m.content}</div>
-        </div>
-      `).join('');
     }
 
     // Init

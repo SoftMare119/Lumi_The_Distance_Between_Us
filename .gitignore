@@ -1,0 +1,7 @@
+/node_modules/
+/dist/
+/.codex/skills/
+/.lumimaker/
+.env
+.env.*
+.npmrc
